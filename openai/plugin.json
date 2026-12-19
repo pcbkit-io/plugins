@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "pcbkit",
-  "version": "3.1.0",
+  "version": "3.1.1",
   "description": "Design electronic devices with your agent: the circuit and the board in KiCad, real parts, firmware, a case and the files a factory needs, live in your browser.",
   "author": {
     "name": "PCBKit",
