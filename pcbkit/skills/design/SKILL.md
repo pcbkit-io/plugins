@@ -1,17 +1,34 @@
 ---
 name: design
-description: Design, change and check electronic devices with PCBKit: circuit boards as KiCad projects (schematic, placement, routing, design-rule checks), real parts with stock and prices, a printed case, and the files a factory needs. Use when the person asks to make or change a PCB, a schematic, a KiCad project or an electronic device, to choose or look up electronic parts, to route or check a board, or to get Gerbers, a bill of materials or an order ready.
+description: "Design, change and check electronic devices with PCBKit: circuit boards as KiCad projects (schematic, placement, routing, design-rule checks), real parts by their makers' numbers, firmware run on a model of the device, a printed case, and the files a factory needs. Use when the person asks to make or change a PCB, a schematic, a KiCad project or an electronic device, to choose or look up electronic parts, to route or check a board, to try its firmware, or to get Gerbers, a bill of materials or an order ready."
 ---
 
 # Designing a device with PCBKit
 
-PCBKit's tools come from this plugin's `pcbkit` server. Each device is a project on PCBKit, in a
-computer of its own with KiCad and PCBKit's commands, and the person watches it change live in
-their browser. The server tells you how to do the work itself (its instructions, and its `guide`
-tool for each step): follow those. This page is only what is particular to working from here.
+Each device is a project on PCBKit, in a sandbox of its own with KiCad and PCBKit's commands, and
+the person watches it change live in their browser. How the work is done is the server's to say
+(its instructions, and the skills it points to in the device's sandbox): follow those. This page
+is only where to begin.
 
 ## Before the first call
 
+When you can work in the person's open PCBKit tab, start there before connecting the plugin
+server. The tab uses its own site and signed-in account.
+Call `view` to learn what is open and how to work there. If the browser does not list these tools
+directly, see `/llms.txt` on that same site and use WebMCP in the tab's page context:
+
+```js
+const tools = await document.modelContext.getTools();
+const view = tools.find((tool) => tool.name === 'view');
+const answer = JSON.parse(await document.modelContext.executeTool(view, {}));
+```
+
+Pass the tool object from that tab and a plain object for its arguments. Get the tools again
+after a reload. Use `new_project` with `name` for a new device, `shell` in its sandbox and `show`
+to present the result. Give an existing untitled device a name with `status` and `name`.
+After a timeout, check `view` and `projects` before retrying creation.
+
+Outside a PCBKit tab, use this plugin's `pcbkit` server.
 If PCBKit's tools are not among yours, or a call says the person must sign in, ask them to
 sign in to PCBKit (a free account, in the browser) and go on from where you were once they
 have. How they sign in depends on where you run: in Claude Code, `/mcp`, then
@@ -20,35 +37,23 @@ in ChatGPT and Claude, the app asks by itself. Do not try to do the work without
 
 ## Starting
 
-- Something new: `new_project`. A device they already have: `projects`, then `status` for where
-  its work stands.
-- A KiCad project in a public GitHub repository: `new_project` with the repository's address
-  brings it in whole.
-- A KiCad project in this folder that is not on GitHub: make a project, then put its files in
-  with `write`, each as it is (the `.kicad_pro`, `.kicad_sch`, `.kicad_pcb`, its own libraries).
-- Right after the project is made, before any other work, call `open` and give the person its
-  link in a line of its own: from a terminal that page is their only window on the device, and
-  it follows every step as you take it. Say again where to look when the schematic is drawn
-  and when the board is placed and routed.
+- Something new: `new_project`. A device they already have: `projects`.
+- Give the person a window on the work. In a terminal, use `open` and give them the link on
+  its own line. In chat, reuse the conversation's card when the server says it is showing the
+  device. In the editor, work with the device already open when it is the one they mean.
+- The device's files live on PCBKit, not in this folder, and all the work is done there with
+  `shell`, as the server's instructions say. Nothing is designed in this folder and sent up.
+- A KiCad project in a public repository: make a project, then bring the repository into the
+  device's sandbox with `shell` (git is there) and lay its files at the device's root. Nothing
+  is fetched onto the person's computer.
+- Files the person attached in the conversation, or files on the web by their addresses, go
+  into the device with `upload`.
+- A KiCad project that is only on the person's computer: they bring it in themselves, on
+  PCBKit's devices page (a folder or a zip dropped there becomes a device). Ask them to, then
+  go on from `projects`.
 
-## While working
+## Giving the person a file
 
-- The project's files live on PCBKit, not in this folder: read and change them with PCBKit's
-  tools (`read`, `edit`, `write`, `shell`), not with your own file tools.
-- Say in a sentence what you will make and what you decided, then do the work in the same turn:
-  the schematic, its checks, the board placed, routed and checked. Ask only what would change
-  the design's cost, size or safety.
-- A device is done when its checks are clean, every part is a real part with its number, and
-  the factory's files are made. Say what was verified and what is assumed.
-
-## Bringing the result here
-
-When the person wants the files in this folder (to commit them, to open them in KiCad), ask
-`download` for the project (no `path`: the whole project as a zip, or a `path` for one file or
-folder), fetch the link with `curl -fL -o` and unpack it. Never print a file's contents as text
-to copy it.
-
-## When you stop
-
-Say where the work stands with `status` (what is done, what is left, what you wait for from the
-person): the next conversation, here or in another app, goes on from it.
+A file they ask for (a PDF, a Gerber archive, a file of the KiCad project) is `download` with
+its `path`: one file a call, a link they open. Several files are made one archive in the
+sandbox first (`zip`), and that is given. Never print a file's contents as text to copy it.

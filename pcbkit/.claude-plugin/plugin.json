@@ -1,8 +1,7 @@
 {
   "name": "pcbkit",
-  "displayName": "PCBKit",
-  "version": "3.0.0",
-  "description": "Design electronic devices with your agent: circuit boards as KiCad projects, real parts, checks, routing, a case, and the files a factory needs, shown live in your browser.",
+  "version": "3.1.0",
+  "description": "Design electronic devices with your agent: the circuit and the board in KiCad, real parts, firmware, a case and the files a factory needs, live in your browser.",
   "author": {
     "name": "PCBKit",
     "email": "support@pcbkit.io",
@@ -11,7 +10,16 @@
   "homepage": "https://pcbkit.io",
   "repository": "https://github.com/pcbkit-io/plugins",
   "license": "MIT",
-  "keywords": ["pcb", "kicad", "electronics", "hardware", "schematic", "autorouter", "gerber"],
+  "keywords": [
+    "pcb",
+    "kicad",
+    "electronics",
+    "hardware",
+    "schematic",
+    "firmware",
+    "gerber"
+  ],
+  "displayName": "PCBKit",
   "icon": "./icon.png",
   "documentationUrl": "https://github.com/pcbkit-io/plugins#readme",
   "supportUrl": "https://pcbkit.io/support",
