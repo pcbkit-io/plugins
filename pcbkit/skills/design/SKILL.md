@@ -30,7 +30,7 @@ After a timeout, check `view` and `projects` before retrying creation.
 
 Outside a PCBKit tab, use this plugin's `pcbkit` server.
 If PCBKit's tools are not among yours, or a call says the person must sign in, ask them to
-sign in to PCBKit (a free account, in the browser) and go on from where you were once they
+sign in to PCBKit (their account, in the browser) and go on from where you were once they
 have. How they sign in depends on where you run: in Claude Code, `/mcp`, then
 `plugin:pcbkit:pcbkit`; in Codex, `codex mcp login pcbkit` or the plugin's page in `/plugins`;
 in ChatGPT and Claude, the app asks by itself. Do not try to do the work without the tools.

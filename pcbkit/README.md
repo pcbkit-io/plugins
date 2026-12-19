@@ -22,7 +22,7 @@ claude plugin install pcbkit@pcbkit
 ## How it works
 
 Each device is a project on [PCBKit](https://pcbkit.io), worked on in a sandbox of its own with
-KiCad 10 and PCBKit's tools. The first time your agent uses PCBKit you sign in with a free
+KiCad 10 and PCBKit's tools. The first time your agent uses PCBKit you sign in with a PCBKit
 account, in your browser: in Claude Code run `/mcp` and choose `plugin:pcbkit:pcbkit`; in
 Codex run `codex mcp login pcbkit`; ChatGPT and Claude ask by themselves.
 
