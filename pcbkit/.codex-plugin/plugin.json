@@ -1,6 +1,6 @@
 {
   "name": "pcbkit",
-  "version": "3.1.1",
+  "version": "3.1.2",
   "description": "Design electronic devices with your agent: the circuit and the board in KiCad, real parts, firmware, a case and the files a factory needs, live in your browser.",
   "author": {
     "name": "PCBKit",
@@ -47,9 +47,6 @@
       "Make a 555 LED blinker I can solder by hand, with the files for JLCPCB."
     ],
     "brandColor": "#0A5BF0",
-    "brandColorDark": "#4C8DFF",
-    "composerIcon": "./assets/composer_icon.svg",
-    "logo": "./assets/logo.png",
-    "logoDark": "./assets/logo_dark.png"
+    "brandColorDark": "#4C8DFF"
   }
 }

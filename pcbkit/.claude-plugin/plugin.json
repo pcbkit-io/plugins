@@ -1,6 +1,6 @@
 {
   "name": "pcbkit",
-  "version": "3.1.1",
+  "version": "3.1.2",
   "description": "Design electronic devices with your agent: the circuit and the board in KiCad, real parts, firmware, a case and the files a factory needs, live in your browser.",
   "author": {
     "name": "PCBKit",
