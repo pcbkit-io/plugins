@@ -15,9 +15,8 @@ Use this plugin's `pcbkit` server. After a timeout, check `view` and `projects` 
 a device again. Give an untitled device a name with `status` as soon as you know what it is.
 If PCBKit's tools are not among yours, or a call says the person must sign in, ask them to
 sign in to PCBKit (their account, in the browser) and go on from where you were once they
-have. How they sign in depends on where you run: in Claude Code, `/mcp`, then
-`plugin:pcbkit:pcbkit`; in Codex, `codex mcp login pcbkit` or the plugin's page in `/plugins`;
-in ChatGPT and Claude, the app asks by itself. Do not try to do the work without the tools.
+have. Their app offers the sign-in: in Claude Code, PCBKit's entry in its list of MCP servers;
+in Codex, the plugin's page; in ChatGPT and Claude, the app asks by itself. Do not try to do the work without the tools.
 
 ## Starting
 
@@ -28,16 +27,16 @@ in ChatGPT and Claude, the app asks by itself. Do not try to do the work without
 - The device's files live on PCBKit, not in this folder, and all the work is done there with
   `shell`, as the server's instructions say. Nothing is designed in this folder and sent up.
 - A KiCad project in a public repository: make a project, then bring the repository into the
-  device's sandbox with `shell` (git is there) and lay its files at the device's root. Nothing
+  device's sandbox with `shell` and lay its files at the device's root. Nothing
   is fetched onto the person's computer.
 - Files the person attached in the conversation, or files on the web by their addresses, go
   into the device with `upload`.
 - A KiCad project that is only on the person's computer: they bring it in themselves, on
-  PCBKit's devices page (a folder or a zip dropped there becomes a device). Ask them to, then
+  PCBKit's devices page (a folder or an archive dropped there becomes a device). Ask them to, then
   go on from `projects`.
 
 ## Giving the person a file
 
 A file they ask for (a PDF, a Gerber archive, a file of the KiCad project) is `download` with
 its `path`: one file a call, a link they open. Several files are made one archive in the
-sandbox first (`zip`), and that is given. Never print a file's contents as text to copy it.
+sandbox first, and that is given. Never print a file's contents as text to copy it.
