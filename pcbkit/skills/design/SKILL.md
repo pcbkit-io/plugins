@@ -6,29 +6,13 @@ description: "Design, change and check electronic devices with PCBKit: circuit b
 # Designing a device with PCBKit
 
 Each device is a project on PCBKit, in a sandbox of its own with KiCad and PCBKit's commands, and
-the person watches it change live in their browser. How the work is done is the server's to say
-(its instructions, and the skills it points to in the device's sandbox): follow those. This page
-is only where to begin.
+the person watches it change live in their browser. The `pcbkit` server's tools describe the
+work in detail. This page is only where to begin.
 
 ## Before the first call
 
-When you can work in the person's open PCBKit tab, start there before connecting the plugin
-server. The tab uses its own site and signed-in account.
-Call `view` to learn what is open and how to work there. If the browser does not list these tools
-directly, see `/llms.txt` on that same site and use WebMCP in the tab's page context:
-
-```js
-const tools = await document.modelContext.getTools();
-const view = tools.find((tool) => tool.name === 'view');
-const answer = JSON.parse(await document.modelContext.executeTool(view, {}));
-```
-
-Pass the tool object from that tab and a plain object for its arguments. Get the tools again
-after a reload. Use `new_project` with `name` for a new device, `shell` in its sandbox and `show`
-to present the result. Give an existing untitled device a name with `status` and `name`.
-After a timeout, check `view` and `projects` before retrying creation.
-
-Outside a PCBKit tab, use this plugin's `pcbkit` server.
+Use this plugin's `pcbkit` server. After a timeout, check `view` and `projects` before creating
+a device again. Give an untitled device a name with `status` as soon as you know what it is.
 If PCBKit's tools are not among yours, or a call says the person must sign in, ask them to
 sign in to PCBKit (their account, in the browser) and go on from where you were once they
 have. How they sign in depends on where you run: in Claude Code, `/mcp`, then
