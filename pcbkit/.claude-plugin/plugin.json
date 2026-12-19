@@ -20,7 +20,7 @@
     "gerber"
   ],
   "displayName": "PCBKit",
-  "icon": "./icon.png",
+  "icon": "./.claude-plugin/icon.png",
   "documentationUrl": "https://github.com/pcbkit-io/plugins#readme",
   "supportUrl": "https://pcbkit.io/support",
   "privacyPolicyUrl": "https://pcbkit.io/privacy",
