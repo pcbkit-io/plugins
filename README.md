@@ -50,8 +50,9 @@ tools through WebMCP, called as you. Ask it for a device there.
 ## What is where
 
 - `pcbkit/` is the plugin Claude, Claude Code and Codex install from this repository: Claude reads
-  `.claude-plugin/plugin.json`, Codex `.codex-plugin/plugin.json`, both the server's address in
-  `.mcp.json` and the skill in `skills/`.
+  `.claude-plugin/plugin.json`, Codex `.codex-plugin/plugin.json`, Cursor
+  `.cursor-plugin/plugin.json`, all of them the server's address in `.mcp.json` and the skill in
+  `skills/`.
 - `openai/` has the two manifests OpenAI's directory takes (`plugin.json` with the listing,
   `mcp.json` with how the server is signed in to), kept out of `pcbkit/` on purpose: with a
   portable `plugin.json` at its root Codex gives its model only as many of a plugin's tools as fit
