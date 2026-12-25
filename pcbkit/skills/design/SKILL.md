@@ -5,8 +5,8 @@ description: "Design, change and check electronic devices with PCBKit: circuit b
 
 # Designing a device with PCBKit
 
-Each device is a project on PCBKit, in a sandbox of its own with KiCad and PCBKit's commands, and
-the person watches it change live in their browser. The `pcbkit` server's tools describe the
+Each device is a project on PCBKit, a folder in the person's one sandbox, beside their other
+devices, with KiCad and PCBKit's commands, and the person watches it change live in their browser. The `pcbkit` server's tools describe the
 work in detail. This page is only where to begin.
 
 ## Before the first call
@@ -27,7 +27,7 @@ in Codex, the plugin's page; in ChatGPT and Claude, the app asks by itself. Do n
 - The device's files live on PCBKit, not in this folder, and all the work is done there with
   `shell`, as the server's instructions say. Nothing is designed in this folder and sent up.
 - A KiCad project in a public repository: make a project, then bring the repository into the
-  device's sandbox with `shell` and lay its files at the device's root. Nothing
+  sandbox with `shell` and lay its files at the device's root. Nothing
   is fetched onto the person's computer.
 - Files the person attached in the conversation, or files on the web by their addresses, go
   into the device with `upload`.

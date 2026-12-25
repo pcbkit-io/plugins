@@ -1,0 +1,18 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.pcbkit-io/pcbkit",
+  "title": "PCBKit",
+  "description": "Design electronic devices with your agent: KiCad circuit and board, real parts, firmware and case.",
+  "version": "3.1.4",
+  "websiteUrl": "https://pcbkit.io",
+  "repository": {
+    "url": "https://github.com/pcbkit-io/plugins",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.pcbkit.io/mcp"
+    }
+  ]
+}

@@ -44,7 +44,7 @@ tools through WebMCP, called as you. Ask it for a device there.
 ## What is in a plugin
 
 - PCBKit's server (`https://mcp.pcbkit.io/mcp`): the tools that design, check, route and
-  export a device, in a sandbox of the device's own.
+  export a device, in your sandbox on PCBKit, where all your devices are.
 - A short skill that tells your agent when PCBKit is the right tool and how to start.
 
 ## What is where
@@ -56,6 +56,8 @@ tools through WebMCP, called as you. Ask it for a device there.
   `mcp.json` with how the server is signed in to), kept out of `pcbkit/` on purpose: with a
   portable `plugin.json` at its root Codex gives its model only as many of a plugin's tools as fit
   its limits of size ([openai/codex#44308](https://github.com/openai/codex/issues/44308)).
+- `server.json` describes the server to the
+  [MCP registry](https://registry.modelcontextprotocol.io).
 
 Everything here is made from one source in PCBKit's own repository, so that the plugins say the
 same everywhere. A change belongs there: [tell us](https://pcbkit.io/support).
