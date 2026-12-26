@@ -19,9 +19,11 @@ Add PCBKit from your app's directory of plugins, or from the marketplace `pcbkit
 
 ## How it works
 
-Each device is a project on [PCBKit](https://pcbkit.io), worked on in your sandbox there, beside
-your other devices, with KiCad 10 and PCBKit's tools. The first time your agent uses PCBKit, your app asks you to sign
-in with a PCBKit account, in your browser.
+Sign in to [PCBKit](https://pcbkit.io) in your browser when your agent first connects.
+Your devices share a Linux sandbox hosted by PCBKit with KiCad 10 and PCBKit’s tools.
+Each device has its own folder. The `shell` tool starts there and can read, change or delete
+files in your other projects too. It can reach approved sites over HTTPS. You can see
+commands and file changes in your editor.
 
 Your projects are ordinary KiCad files. Ask your agent for any of them and it
 gives you a link to download it.

@@ -5,9 +5,10 @@ description: "Design, change and check electronic devices with PCBKit: circuit b
 
 # Designing a device with PCBKit
 
-Each device is a project on PCBKit, a folder in the person's one sandbox, beside their other
-devices, with KiCad and PCBKit's commands, and the person watches it change live in their browser. The `pcbkit` server's tools describe the
-work in detail. This page is only where to begin.
+Each device has its own project folder in the person’s Linux sandbox on PCBKit.
+The person sees the work live in the editor. The `shell` tool starts in the selected project
+and can also access other project folders. Keep changes in the requested project unless the
+person explicitly asks for work across projects.
 
 ## Before the first call
 
@@ -20,15 +21,18 @@ in Codex, the plugin's page; in ChatGPT and Claude, the app asks by itself. Do n
 
 ## Starting
 
-- Something new: `new_project`. A device they already have: `projects`.
-- Give the person a window on the work. In a terminal, use `open` and give them the link on
-  its own line. In chat, reuse the conversation's card when the server says it is showing the
-  device. In the editor, work with the device already open when it is the one they mean.
+- Check `view` for the current device. Use `projects` to find an existing project and
+  `new_project` once for a new device. If the person only wants to explore, use `open`
+  without creating a project.
+- Give the person the editor link in a terminal. In chat, use `open` once when the conversation
+  needs an editor card. Reuse that card across devices and point out changes with `show`.
 - The device's files live on PCBKit, not in this folder, and all the work is done there with
   `shell`, as the server's instructions say. Nothing is designed in this folder and sent up.
 - A KiCad project in a public repository: make a project, then bring the repository into the
   sandbox with `shell` and lay its files at the device's root. Nothing
   is fetched onto the person's computer.
+- Interactive 3D backgrounds belong to the project. The person decides whether to enable
+  light or sound input for a demonstration.
 - Files the person attached in the conversation, or files on the web by their addresses, go
   into the device with `upload`.
 - A KiCad project that is only on the person's computer: they bring it in themselves, on

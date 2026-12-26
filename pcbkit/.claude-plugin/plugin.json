@@ -1,6 +1,6 @@
 {
   "name": "pcbkit",
-  "version": "3.1.4",
+  "version": "3.1.5",
   "description": "Design electronic devices with your agent: the circuit and the board in KiCad, real parts, firmware, a case and the files a factory needs, live in your browser.",
   "author": {
     "name": "PCBKit",
@@ -20,7 +20,6 @@
     "gerber"
   ],
   "displayName": "PCBKit",
-  "icon": "./.claude-plugin/icon.png",
   "documentationUrl": "https://github.com/pcbkit-io/plugins#readme",
   "supportUrl": "https://pcbkit.io/support",
   "privacyPolicyUrl": "https://pcbkit.io/privacy",
