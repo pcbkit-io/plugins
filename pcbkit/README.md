@@ -1,51 +1,36 @@
 # PCBKit
 
-Design electronic devices with your agent. Describe what you want to build, and your agent
-designs it with PCBKit: it chooses real parts, draws the schematic, lays out and routes the
-circuit board, checks it, writes the firmware, designs a printed case, and makes the files a
-factory needs. You watch every step live in your browser, and try the device there.
+Describe an electronic device to Claude and watch it take shape in the PCBKit editor.
+Claude can choose real parts, draw a schematic, lay out a KiCad board, route the tracks,
+check the design, write firmware and design a case. Try the firmware on a model of the
+device before you order parts. Review the design and any unresolved checks before fabrication.
 
-## What you can ask
+## Try it
 
-- "Design a USB-C powered ESP32 board with a temperature sensor."
-- "Open my KiCad project from GitHub and check whether it is safe to order."
-- "Make the power tracks wider and route the board again."
-- "Give me the files for JLCPCB."
+- Design a USB-C temperature logger and show me the board.
+- Open my existing project and check the power tracks. Ask before making changes.
+- Prepare the Gerbers, bill of materials and placement file for the board I approved.
 
-## Install
+Sign in to PCBKit in your browser when Claude asks. For a local KiCad project, import the
+folder or archive on the PCBKit devices page, then ask Claude to open it.
 
-Add PCBKit from your app's directory of plugins, or from the marketplace `pcbkit-io/plugins`
-(its page on GitHub says how in each app).
+## Where the work happens
 
-## How it works
+The plugin connects Claude to PCBKit's remote MCP server. It runs no programs on your
+computer. PCBKit stores your projects and the tool calls used to work on them. A call can
+include a short description of its purpose, which appears in the editor and in PCBKit's logs.
 
-Sign in to [PCBKit](https://pcbkit.io) in your browser when your agent first connects.
-Your devices share a Linux sandbox hosted by PCBKit with KiCad 10 and PCBKit’s tools.
-Each device has its own folder. The `shell` tool starts there and can read, change or delete
-files in your other projects too. It can reach approved sites over HTTPS. You can see
-commands and file changes in your editor.
+Your devices share one hosted Linux sandbox. Each has its own folder. The shell starts in
+the selected folder and can read, overwrite or delete files in your other projects too.
+It can reach approved sites over HTTPS. You can inspect commands and file changes in the editor.
 
-Your projects are ordinary KiCad files. Ask your agent for any of them and it
-gives you a link to download it.
+## What Claude can do with your account
 
-## What its tools do in your name
+Claude can bring attachments and files from the web into a project and give you links
+to project files that expire after a week. At your request it can share a device by link,
+make it public or private, delete devices you name, change interface settings or ask PCBKit
+for more computing time, devices or storage.
 
-Besides designing in your sandbox, PCBKit's tools can:
-
-- **delete** devices of yours, only the ones you name (`delete`);
-- **share** a device by its link or publicly, or make it private again, only at your word (`share`);
-- **put files** into a device: files you attached in the conversation, or files on the web by
-  their addresses (`upload`);
-- give you **download links** to a device's files, which work for a week (`download`);
-- change your PCBKit **interface settings** when you ask (`settings`);
-- **ask PCBKit for more** computer time, devices or storage, only when you say you want it (`ask_more`).
-
-`feedback` sends PCBKit a short description of a fault, of something missing or of an idea,
-never your messages or files. Each call may carry a one-line purpose (`why`), shown to you in
-the editor while the call runs and kept with the call in PCBKit's logs.
-
-## Privacy and support
-
-The plugin is a skill and the address of PCBKit's server. It runs nothing on your computer and
-reads none of your files. Your agent's calls of PCBKit's tools go to PCBKit's server,
-which keeps your projects and those calls to do the work: <https://pcbkit.io/privacy>. Questions and problems: <https://pcbkit.io/support>.
+The feedback tool sends PCBKit a short report or idea without your messages or files.
+See our [Privacy Policy](https://pcbkit.io/privacy) for details. Use the support link in
+PCBKit's directory listing if you need help.
