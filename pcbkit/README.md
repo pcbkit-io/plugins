@@ -32,5 +32,4 @@ make it public or private, delete devices you name, change interface settings or
 for more computing time, devices or storage.
 
 The feedback tool sends PCBKit a short report or idea without your messages or files.
-See our [Privacy Policy](https://pcbkit.io/privacy) for details. Use the support link in
-PCBKit's directory listing if you need help.
+For the privacy policy and support, see the links in PCBKit's directory listing.
