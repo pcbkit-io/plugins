@@ -53,10 +53,9 @@ tools through WebMCP, called as you. Ask it for a device there.
   `.claude-plugin/plugin.json`, Codex `.codex-plugin/plugin.json`, Cursor
   `.cursor-plugin/plugin.json`, all of them the server's address in `.mcp.json` and the skill in
   `skills/`.
-- `openai/` has the two manifests OpenAI's directory takes (`plugin.json` with the listing,
-  `mcp.json` with how the server is signed in to), kept out of `pcbkit/` on purpose: with a
-  portable `plugin.json` at its root Codex gives its model only as many of a plugin's tools as fit
-  its limits of size ([openai/codex#44308](https://github.com/openai/codex/issues/44308)).
+- OpenAI's directory receives a separate ZIP with its own `plugin.json` and `mcp.json`.
+  A portable `plugin.json` in `pcbkit/` limits the tools Codex exposes to the model
+  ([openai/codex#44308](https://github.com/openai/codex/issues/44308)).
 - `server.json` describes the server to the
   [MCP registry](https://registry.modelcontextprotocol.io).
 

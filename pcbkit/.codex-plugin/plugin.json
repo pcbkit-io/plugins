@@ -46,6 +46,9 @@
       "Make a 555 LED blinker I can solder by hand, with the files for JLCPCB."
     ],
     "brandColor": "#0A5BF0",
-    "brandColorDark": "#4C8DFF"
+    "brandColorDark": "#4C8DFF",
+    "composerIcon": "./assets/composer_icon.svg",
+    "logo": "./assets/logo.png",
+    "logoDark": "./assets/logo_dark.png"
   }
 }
