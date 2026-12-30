@@ -7,9 +7,9 @@ device before you order parts. Review the design and any unresolved checks befor
 
 ## Try it
 
-- Design a USB-C temperature logger and show me the board.
-- Open my existing project and check the power tracks. Ask before making changes.
-- Prepare the Gerbers, bill of materials and placement file for the board I approved.
+- Make a pocket synthesizer with four colorful buttons. Let me play it in 3D.
+- Design a USB-C ESP32 weather station with a display. Show me how it responds to temperature changes.
+- Review my KiCad PCB from GitHub before I order it. Ask for the link and report issues without changing the design.
 
 Sign in to PCBKit in your browser when Claude asks. For a local KiCad project, import the
 folder or archive on the PCBKit devices page, then ask Claude to open it.
@@ -22,6 +22,7 @@ include a short description of its purpose, which appears in the editor and in P
 
 Your devices share one hosted Linux sandbox. Each has its own folder. The shell starts in
 the selected folder and can read, overwrite or delete files in your other projects too.
+A copy of someone else's device has a room of its own there, with that copy's folder alone.
 It can reach approved sites over HTTPS. You can inspect commands and file changes in the editor.
 
 ## What Claude can do with your account
