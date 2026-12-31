@@ -5,13 +5,13 @@
     "email": "support@pcbkit.io"
   },
   "metadata": {
-    "description": "Design electronic devices with your agent: the circuit and the board in KiCad, real parts, firmware, a case and the files a factory needs, live in your browser."
+    "description": "Design electronics in KiCad, route a PCB and run real firmware on a 3D model. Try the controls, refine the enclosure and export manufacturing files."
   },
   "plugins": [
     {
       "name": "pcbkit",
       "source": "pcbkit",
-      "description": "Design electronic devices with your agent: the circuit and the board in KiCad, real parts, firmware, a case and the files a factory needs, live in your browser."
+      "description": "Design electronics in KiCad, route a PCB and run real firmware on a 3D model. Try the controls, refine the enclosure and export manufacturing files."
     }
   ]
 }

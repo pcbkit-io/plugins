@@ -22,7 +22,8 @@ Add PCBKit from your app's directory of plugins, or from the marketplace `pcbkit
 Sign in to [PCBKit](https://pcbkit.io) in your browser when your agent first connects.
 Your devices share a Linux sandbox hosted by PCBKit with KiCad 10 and PCBKit’s tools.
 Each device has its own folder. The `shell` tool starts there and can read, change or delete
-files in your other projects too. It can reach approved sites over HTTPS. You can see
+files in your other projects too. A copy of someone else’s device has a room of its own there,
+with that copy’s folder alone. The sandbox can reach approved sites over HTTPS. You can see
 commands and file changes in your editor.
 
 Your projects are ordinary KiCad files. Ask your agent for any of them and it

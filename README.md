@@ -1,8 +1,11 @@
 # PCBKit for agents
 
-Design electronic devices with your agent: the circuit and the board in KiCad, real parts,
-firmware, a case and the files a factory needs, live in your browser. This repository holds
-PCBKit's plugins for the places agents work.
+[PCBKit](https://pcbkit.io/) lets you design electronics with your agent. Work on the
+schematic, KiCad board, firmware and case together in your browser.
+
+[Play ZX Drop](https://pcbkit.io/drop), a 16-pad groovebox. Press **1** to return to
+the first cue in Binary Love. Then [open the schematic](https://pcbkit.io/drop?edit=1&view=schematic)
+and follow `PAD_01` from switch `SW21` to pin 21 of the `MCP23017` expander `U21`.
 
 ## Install
 
@@ -33,6 +36,15 @@ device. The plugin browser (`/plugins`) installs it too.
 
 **ChatGPT and Claude** (the apps): add PCBKit from the app's directory of plugins and
 connectors, or as a custom connector with the address below.
+
+**Any agent with a terminal**, with nothing to install: have it run
+
+```
+curl -fsSL https://pcbkit.io/connect.sh | sh
+```
+
+and press Confirm on the page that opens. It has PCBKit's tools as commands in the same chat.
+`~/.pcbkit/pcbkit disconnect` takes it away again, from every terminal you connected.
 
 **Any other agent** that speaks MCP can use PCBKit without a plugin: add the server
 `https://mcp.pcbkit.io/mcp` (streamable HTTP, sign-in by OAuth).
